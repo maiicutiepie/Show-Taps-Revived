@@ -11,10 +11,15 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Fix ARM64 AAPT2 override in gradle.properties
+        run: |
+          sed -i '/android.aapt2FromMavenOverride/d' gradle.properties || true
       - name: Grant execute permission
         run: chmod +x gradlew
       - name: Build APK
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
